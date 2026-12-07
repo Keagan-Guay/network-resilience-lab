@@ -1,0 +1,8 @@
+design,k,alloc,note,sites
+cost_optimal,10,lp,"nominal MILP, best K over sweep (K=10)",Dallas; Miami; Riverside; Denver; San Jose; Baltimore; Atlanta; Aurora; Portland; West Babylon
+cost_optimal_nearest,10,nearest,"same sites, static nearest-site rule",Dallas; Miami; Riverside; Denver; San Jose; Baltimore; Atlanta; Aurora; Portland; West Babylon
+greedy,10,lp,"greedy add, stops at lowest normal-week cost (K=10)",Dallas; Denver; Irvine; Baltimore; Atlanta; Sacramento; Aurora; Portland; West Babylon; Orlando
+top_population_nearest,10,nearest,"K=10 most populous metros, nearest-site rule",New York City; Los Angeles; Chicago; Dallas; Phoenix; Boston; Washington; Houston; Philadelphia; Miami
+cost_optimal_plus2,12,lp,nominal-optimal with K*+2 sites,Phoenix; Philadelphia; Miami; Denver; Irvine; Atlanta; Sacramento; Aurora; Portland; Kansas City; Austin; West Babylon
+resilient_A,11,lp,min cost s.t. capacity >= 1.45x demand and 80% of demand has 2 sites within 1200 km,Philadelphia; Miami; Riverside; Denver; San Jose; Atlanta; Aurora; Portland; Kansas City; Austin; West Babylon
+resilient_B,11,lp,"local search (add/drop/swap) on expected cost over 32 sampled design scenarios + N-1 outages; heuristic, no optimality certificate",Philadelphia; Miami; Riverside; Denver; San Jose; Atlanta; Aurora; Cleveland; Portland; Austin; West Babylon

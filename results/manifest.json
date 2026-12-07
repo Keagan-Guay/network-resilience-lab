@@ -1,0 +1,188 @@
+{
+ "created": "2026-12-07 10:19:47",
+ "runtime_seconds": 1735,
+ "python": "3.14.3",
+ "numpy": "2.5.5",
+ "scipy": "1.17.0",
+ "pandas": "3.0.1",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "protocol_sha256": "2f5233e191496b3e2358a4e4a52e3c4cd649bbb70c3c014cbbd35a3202ff046e",
+ "protocol_md_sha256": "a2ede9873d2c3f79b5d5b6e5a261e10555ede3dfe4dcc09f2edfaa81afaf1f0a",
+ "data_source": {
+  "url": "https://download.geonames.org/export/dump/cities15000.zip",
+  "licence": "CC BY 4.0 (GeoNames)",
+  "zip_sha256": "a5ba722403370455529583fb7c92444cb53a033a2355cb43c491731b2bcb3cea",
+  "file": "cities15000.txt",
+  "file_sha256": "8a4651ff8a4b77f8de0ae882f4bf09a5780f922e4cd4975f5905b50079db2e71",
+  "bytes": 8559256
+ },
+ "solver": {
+  "cost_optimal_sweep": [
+   {
+    "K": 8,
+    "status": "limit:1",
+    "gap": 0.008154109486866705,
+    "seconds": 120.17703104019165
+   },
+   {
+    "K": 9,
+    "status": "optimal",
+    "gap": 0.0007744120247704704,
+    "seconds": 72.83760166168213
+   },
+   {
+    "K": 10,
+    "status": "optimal",
+    "gap": 0.0009112331932581364,
+    "seconds": 45.669809103012085
+   },
+   {
+    "K": 11,
+    "status": "optimal",
+    "gap": 0.0009972226065283341,
+    "seconds": 40.329153060913086
+   },
+   {
+    "K": 12,
+    "status": "optimal",
+    "gap": 0.00046580343659092404,
+    "seconds": 23.863909244537354
+   },
+   {
+    "K": 13,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 14.252216815948486
+   },
+   {
+    "K": 14,
+    "status": "optimal",
+    "gap": 0.00019092031147176398,
+    "seconds": 19.096635818481445
+   },
+   {
+    "K": 15,
+    "status": "optimal",
+    "gap": 2.6281737238873477e-05,
+    "seconds": 1.2017459869384766
+   },
+   {
+    "K": 16,
+    "status": "optimal",
+    "gap": 8.120408534587763e-06,
+    "seconds": 1.105222225189209
+   },
+   {
+    "K": 17,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.8505728244781494
+   },
+   {
+    "K": 18,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.8890621662139893
+   },
+   {
+    "K": 19,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.6283185482025146
+   },
+   {
+    "K": 20,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.8421242237091064
+   },
+   {
+    "K": 21,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.8418831825256348
+   },
+   {
+    "K": 22,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.7725138664245605
+   },
+   {
+    "K": 23,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.7307479381561279
+   },
+   {
+    "K": 24,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.7177844047546387
+   },
+   {
+    "K": 25,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.8879702091217041
+   },
+   {
+    "K": 26,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.524742603302002
+   },
+   {
+    "K": 27,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.5254371166229248
+   },
+   {
+    "K": 28,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.6466038227081299
+   },
+   {
+    "K": 29,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.7323160171508789
+   },
+   {
+    "K": 30,
+    "status": "optimal",
+    "gap": 0.0,
+    "seconds": 0.6512553691864014
+   }
+  ],
+  "resilient_A": {
+   "status": "optimal",
+   "gap": 0.0014861946659699482,
+   "seconds": 50.31362819671631
+  },
+  "resilient_B": {
+   "status": "heuristic",
+   "designs_scored": 120,
+   "seconds": 78.29725861549377
+  }
+ },
+ "output_sha256": {
+  "design_sweep_cost_optimal.csv": "ed8d81ad9dbba12192e423a36556fdee2b56fecfdddf02ab55659704b3ebd0c4",
+  "designs.csv": "62a4365ae73eb19032f88043643f6bc579920b8f33431615c4b2b8ffbbeb6781",
+  "designs.json": "781deaf8039862890f10c635f2e03a34418bc99a952aac7a3da2d281eda81fce",
+  "heldout_by_event_type.csv": "1baf32a4ee8679a6942a7cf514f34fd89538d0fc7979b22a483cb66aef7d5182",
+  "heldout_paired_vs_cost_optimal.csv": "d653b288fddbed74aa5b24418c2f4c8b2bf7018c1e5ef6f52d0e00f6408de247",
+  "named_disruptions.csv": "c9afd9984bcc9f7bd43629ab68f58ac3c19506088ddbd3577e10faed60c19b87",
+  "resilient_B_multistart.csv": "af60b53f6713c9c3164b900fd824c610ec579b97f866dab842726b64528259b7",
+  "risk_pooling.csv": "c216dd04e239bcaf1e8ef9ed3c7521398cf0b4b269e6c739bb659d3d188279c2",
+  "robustness_demand_shapes.csv": "b2a2144c93c04fdf9be30492b3de328d95d42fe7bda2c2fa98a1af6d0ac07379",
+  "scenario_results.csv": "0fe66e525917c58953bff51caf65f600d7020ded50d8595639db3ec5dbaa5de8",
+  "scripted_events.csv": "d1c757a83e45b3c20da2f9fe9f8bf96d51043573a0f86347c1a748bdb6131bda",
+  "sensitivity.csv": "5853a7a4eea8a14d7f58ab925388df5ce8d9df566e32f35570cda1e883fd19d4",
+  "stress_tests.csv": "2876070f7723573616a20b59645db4223807b0f1fb5091f76025a90c14040bbd",
+  "summary_by_design.csv": "6ff4d8847cf5372e49c23324939c31a455b502346b53944eb221d7df11faff0d",
+  "resilient_B_pool_check.json": "8f1e1be1232f1a9eb5405200e212840cbb694d1b0a89d3b333540974fe213fb0"
+ }
+}

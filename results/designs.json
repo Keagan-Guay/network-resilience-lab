@@ -1,0 +1,118 @@
+{
+ "cost_optimal": {
+  "open": [
+   3,
+   9,
+   11,
+   14,
+   15,
+   19,
+   21,
+   24,
+   26,
+   35
+  ],
+  "alloc": "lp",
+  "note": "nominal MILP, best K over sweep (K=10)"
+ },
+ "cost_optimal_nearest": {
+  "open": [
+   3,
+   9,
+   11,
+   14,
+   15,
+   19,
+   21,
+   24,
+   26,
+   35
+  ],
+  "alloc": "nearest",
+  "note": "same sites, static nearest-site rule"
+ },
+ "greedy": {
+  "open": [
+   3,
+   14,
+   17,
+   19,
+   21,
+   22,
+   24,
+   26,
+   35,
+   39
+  ],
+  "alloc": "lp",
+  "note": "greedy add, stops at lowest normal-week cost (K=10)"
+ },
+ "top_population_nearest": {
+  "open": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "alloc": "nearest",
+  "note": "K=10 most populous metros, nearest-site rule"
+ },
+ "cost_optimal_plus2": {
+  "open": [
+   4,
+   8,
+   9,
+   14,
+   17,
+   21,
+   22,
+   24,
+   26,
+   28,
+   31,
+   35
+  ],
+  "alloc": "lp",
+  "note": "nominal-optimal with K*+2 sites"
+ },
+ "resilient_A": {
+  "open": [
+   8,
+   9,
+   11,
+   14,
+   15,
+   21,
+   24,
+   26,
+   28,
+   31,
+   35
+  ],
+  "alloc": "lp",
+  "note": "min cost s.t. capacity >= 1.45x demand and 80% of demand has 2 sites within 1200 km"
+ },
+ "resilient_B": {
+  "open": [
+   8,
+   9,
+   11,
+   14,
+   15,
+   21,
+   24,
+   25,
+   26,
+   31,
+   35
+  ],
+  "alloc": "lp",
+  "note": "local search (add/drop/swap) on expected cost over 32 sampled design scenarios + N-1 outages; heuristic, no optimality certificate"
+ }
+}

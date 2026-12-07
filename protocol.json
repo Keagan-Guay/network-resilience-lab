@@ -1,0 +1,78 @@
+{
+ "_note": "Draft parameters. Frozen (with a hash) in PROTOCOL.md before any experiment is run.",
+ "data": {
+  "country": "US",
+  "exclude_admin1": [
+   "AK",
+   "HI"
+  ],
+  "merge_km": 50,
+  "n_zones": 200,
+  "n_candidates": 40,
+  "orders_per_1000_pop_week": 10.0,
+  "propensity_sigma": 0.25,
+  "seed": 20241
+ },
+ "network": {
+  "road_circuity": 1.25,
+  "handling_days": 1.0,
+  "km_per_day": 800.0,
+  "ontime_days": 2.0,
+  "max_arc_km": 2400.0,
+  "site_capacity_share_of_demand": 0.14,
+  "min_ontime_share": 0.9
+ },
+ "costs": {
+  "fixed_site_cost_week": 550000.0,
+  "transport_per_order_km": 0.006,
+  "late_penalty_per_order": 4.0,
+  "unmet_penalty_per_order": 40.0
+ },
+ "scenarios": {
+  "site_out_prob_per_site": 0.01,
+  "compound_prob": 0.03,
+  "types": {
+   "regional_out": {
+    "n": 6,
+    "prob": 0.03
+   },
+   "cap_cut": {
+    "n": 6,
+    "prob": 0.05
+   },
+   "surge": {
+    "n": 8,
+    "prob": 0.08
+   },
+   "lane_delay": {
+    "n": 6,
+    "prob": 0.05
+   },
+   "supplier_delay": {
+    "n": 6,
+    "prob": 0.04
+   }
+  },
+  "design_seed": 101,
+  "heldout_seed": 7919,
+  "heldout_n_scale": 3,
+  "compound_heldout": 12
+ },
+ "safety_stock": {
+  "z": 1.645,
+  "lead_time_weeks": 2.0,
+  "overdispersion": 1.0,
+  "n_skus": 20000,
+  "unit_value": 60.0,
+  "holding_rate_year": 0.25
+ },
+ "resilient_a": {
+  "headroom": 0.45,
+  "cover_radius_km": 1200.0,
+  "cover_share": 0.8
+ },
+ "solver": {
+  "stochastic_time_limit_s": 1800,
+  "sensitivity_time_limit_s": 420
+ }
+}
