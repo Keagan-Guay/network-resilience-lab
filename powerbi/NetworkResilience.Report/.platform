@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NetworkResilience"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f324ce4a-10ba-4ca5-81c2-4d1b9d3edd47"
+  }
+}

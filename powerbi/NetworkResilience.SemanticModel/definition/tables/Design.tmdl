@@ -1,0 +1,58 @@
+table Design
+	lineageTag: a787ad5c-7d36-495e-bba1-56d54afb84b4
+
+	column Design
+		dataType: string
+		lineageTag: 33872fad-f346-46c3-bc81-d72a08cbebe8
+		summarizeBy: none
+		sourceColumn: Design
+		sortByColumn: DesignOrder
+
+	column Sites
+		dataType: int64
+		lineageTag: f9e479de-a4e3-49c1-8972-3f4b57f0be66
+		summarizeBy: none
+		sourceColumn: Sites
+
+	column NormalCostM
+		dataType: double
+		lineageTag: 953c79e8-541e-4345-9bb5-cd109dd3bccb
+		summarizeBy: none
+		sourceColumn: NormalCostM
+
+	column ExpectedCostM
+		dataType: double
+		lineageTag: a168b5a8-e9c3-423c-b6c7-af08cb78bf05
+		summarizeBy: none
+		sourceColumn: ExpectedCostM
+
+	column MeanFill
+		dataType: double
+		lineageTag: 3ab67349-b5d2-4799-ba5e-996d78e46e12
+		summarizeBy: none
+		sourceColumn: MeanFill
+
+	column WorstFill
+		dataType: double
+		lineageTag: dc5ce789-0e36-4b2e-922c-54061ae180bc
+		summarizeBy: none
+		sourceColumn: WorstFill
+
+	column DesignOrder
+		dataType: int64
+		isHidden
+		lineageTag: d6564d2e-769d-422b-a968-c0d481c59def
+		summarizeBy: none
+		sourceColumn: DesignOrder
+
+	partition Design = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("bVJNi9RAFLzPrxj2pNiG9/1xVFe9uC64B8+D0ywDszNLEkH/vS8xB4UNIXSK7qp6VX3bp9PjpT2c5j61r9fx6XD+cJ3mu/bx13P/Mffj37+7frh8Op3P7ft1nOZ1dbuevB+Pfdwtm95en+dTHd+/QthPC9/rhtBiSA0MYrVUAbICB0JEQ3N3hQBqMGSo1zZAlgBQK8iZHV1RkZ0AtcHu5n7TWPnb/tIPY5/m/fjz3G8WtRxU2A00iNSpIQ6lbZjBIamsq5aLMzJwmqWt8s5kgGkaUahI093nsffj722Ess7iAmkZsI1QAHERc7HbNoIjcwqlcdBLI8ju5sthfFw8P/V5vL40A/IASsAeilTKXHoySLBLBZSoJOqLnqqyQznjyi4XC0bBiB5M7lFPs/+reUNbckgVFYrVGyCltKjkkFJuqyMJMbZ1qKyOQk2lWgSUgiIJrJSRanwGb7j7VnfhfOqXef+uIi8iAOcEqUjdMhcky5eUWbDwAhZmpUoJwKoYQ16YiRIAS5+yLoM1+of5/cZczsoUGxhVRIU4JVtgUn3K+UottWPpyqoIW5vwxUuVrCVQCO/+AA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"Design", type text}, {"Sites", Int64.Type}, {"NormalCostM", type number}, {"ExpectedCostM", type number}, {"MeanFill", type number}, {"WorstFill", type number}, {"DesignOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+

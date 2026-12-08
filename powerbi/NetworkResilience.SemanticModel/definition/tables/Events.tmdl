@@ -1,0 +1,50 @@
+table Events
+	lineageTag: 434a232f-a5d0-4b26-9645-cd4f1058c6c0
+
+	column Design
+		dataType: string
+		lineageTag: 430d41ba-5abe-46b8-aa6d-1b6c35631d51
+		summarizeBy: none
+		sourceColumn: Design
+
+	column Disruption
+		dataType: string
+		lineageTag: f5826f93-66a2-4140-8458-433952040b0a
+		summarizeBy: none
+		sourceColumn: Disruption
+
+	column Fill
+		dataType: double
+		lineageTag: 26c17876-eb1e-42c9-aa9f-decf492f90ba
+		summarizeBy: none
+		sourceColumn: Fill
+
+	column OnTime
+		dataType: double
+		lineageTag: 9bce7450-f831-45c7-9670-b4ad316ef7db
+		summarizeBy: none
+		sourceColumn: OnTime
+
+	column CostM
+		dataType: double
+		lineageTag: 325c51a7-7bee-426f-aa86-42533039d543
+		summarizeBy: none
+		sourceColumn: CostM
+
+	column Unserved
+		dataType: double
+		lineageTag: 2bd86211-fad4-4e51-9bcd-d1e0bfb9594f
+		summarizeBy: none
+		sourceColumn: Unserved
+
+	partition Events = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"Design", type text}, {"Disruption", type text}, {"Fill", type number}, {"OnTime", type number}, {"CostM", type number}, {"Unserved", type number}}, "en-US")
+				in
+				    Typed
+

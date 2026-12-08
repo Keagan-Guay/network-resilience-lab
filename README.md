@@ -124,7 +124,7 @@ Simulation only. Demand, costs and event probabilities are assumed; distances ar
 
 ## Power BI dashboard
 
-A three-page Power BI report over the same simulation (synthetic demand on real US city locations, assumed costs; no real network or savings). Pick a design and a disruption and the map shows which demand zones are served on time, late or not at all. These are screenshots; the Power BI project file is not in this repository.
+A three-page Power BI report over the same simulation (synthetic demand on real US city locations, assumed costs; no real network or savings). Pick a design and a disruption and the map shows which demand zones are served on time, late or not at all. To open it, download the repository, open `powerbi/NetworkResilience.pbip` in Power BI Desktop and choose **Refresh now**; the data is stored inside the project, so no connection or account is needed. The map needs map visuals enabled (File, Options and settings, Options, Security).
 
 ![Disruption map: Northeast regional outage, cost-optimal design](docs/powerbi/disruption-map.jpg)
 

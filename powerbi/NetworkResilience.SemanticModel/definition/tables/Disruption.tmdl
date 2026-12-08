@@ -1,0 +1,28 @@
+table Disruption
+	lineageTag: 3c4ea1e5-d98b-4243-b725-aac938942e18
+
+	column Disruption
+		dataType: string
+		lineageTag: f2fa8c25-381f-47f1-b52f-445169186413
+		summarizeBy: none
+		sourceColumn: Disruption
+		sortByColumn: EventOrder
+
+	column EventOrder
+		dataType: int64
+		isHidden
+		lineageTag: 0192068c-e442-4cb4-ae22-170580d4cb37
+		summarizeBy: none
+		sourceColumn: EventOrder
+
+	partition Disruption = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("bY47DsIwEER7n2IbKlwEkgCiQwmiiaDgBEuyJBaObflDlNuzSFBBOzNv9GoVfHJRWSOPTzLx4jvy4mz9iBomoofMRIO+pxAhqEjQ2cnIlTglfYfKIseeesZ5blPEnuRaVKjV3Xqj8KfM399xoH9gwaDDVsUZ2hQhzxayFDWNaDoIiR1gWXC2YSHDIqRx3kM1qBZ7+zmTW3FNzmlF/jtoDjCkG5RM7sQL", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"Disruption", type text}, {"EventOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+

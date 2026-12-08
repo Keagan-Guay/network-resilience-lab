@@ -1,0 +1,69 @@
+table _Measures
+	lineageTag: 6525f3e0-ba40-45b2-9860-84d85e336d5a
+
+	measure 'Orders served' = AVERAGE(Events[Fill])
+		formatString: 0.0%
+		lineageTag: 5bb607fb-7ff4-486d-a02d-0112839f0769
+
+	measure 'On time' = AVERAGE(Events[OnTime])
+		formatString: 0.0%
+		lineageTag: ed879979-a540-45f9-ad75-f3dc07179058
+
+	measure 'Week cost' = AVERAGE(Events[CostM])
+		formatString: \$0.00"M"
+		lineageTag: 9f8af3e9-6ca6-4aa8-83b3-16cec00b9f16
+
+	measure 'Unserved orders' = ROUND(SUM(Events[Unserved]), 0)
+		formatString: #,0
+		lineageTag: be7e3506-4b7d-448a-9583-7c0f58b3b704
+
+	measure 'Expected week cost' = AVERAGE(Design[ExpectedCostM])
+		formatString: \$0.00"M"
+		lineageTag: b1af0e9e-483a-4928-9880-3180bcd030f3
+
+	measure 'Normal week cost' = AVERAGE(Design[NormalCostM])
+		formatString: \$0.00"M"
+		lineageTag: 60adbf29-043c-417f-8ee4-636ff28c75a1
+
+	measure 'Worst-case fill' = AVERAGE(Design[WorstFill])
+		formatString: 0.0%
+		lineageTag: bf91ae0b-96e0-49da-97eb-cc62bcef45c1
+
+	measure 'Mean fill' = AVERAGE(Design[MeanFill])
+		formatString: 0.0%
+		lineageTag: ceb0d591-e991-457d-8bcf-abcbefce9172
+
+	measure 'Site count' = AVERAGE(Design[Sites])
+		formatString: 0
+		lineageTag: 8c11c684-9704-4256-8e13-c1bc7c3900b3
+
+	measure 'Worst fill gain from 2 sites' = (CALCULATE([Worst-case fill], Design[Design]="Cost-optimal +2 sites") - CALCULATE([Worst-case fill], Design[Design]="Cost-optimal (10 sites)")) * 100
+		formatString: +0.0" pts";-0.0" pts"
+		lineageTag: 164c93f8-6de1-47ad-b061-e2d92abb7556
+
+	measure 'Expected cost change from 2 sites' = CALCULATE([Expected week cost], Design[Design]="Cost-optimal +2 sites") - CALCULATE([Expected week cost], Design[Design]="Cost-optimal (10 sites)")
+		formatString: +\$0.00"M";-\$0.00"M"
+		lineageTag: f81729dc-6111-4b00-9f43-3d681024138a
+
+	measure 'Normal cost change from 2 sites' = CALCULATE([Normal week cost], Design[Design]="Cost-optimal +2 sites") - CALCULATE([Normal week cost], Design[Design]="Cost-optimal (10 sites)")
+		formatString: +\$0.00"M";-\$0.00"M"
+		lineageTag: 97b1219e-4cd8-4c66-8c48-027bd5b364da
+
+	column Key
+		dataType: int64
+		isHidden
+		lineageTag: 99fa9567-4b9e-45ef-a63a-1be35dca4caa
+		summarizeBy: none
+		sourceColumn: Key
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("806t5DLkAgA=", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"Key", Int64.Type}}, "en-US")
+				in
+				    Typed
+

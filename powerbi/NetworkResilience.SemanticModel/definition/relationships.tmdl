@@ -1,0 +1,16 @@
+relationship 80a31701-6758-4b6d-b638-a20922034e38
+	fromColumn: Events.Design
+	toColumn: Design.Design
+
+relationship 0c2c1601-e41c-4631-ba79-14f89f7a754a
+	fromColumn: Zones.Design
+	toColumn: Design.Design
+
+relationship 800060b9-1cce-4df3-9478-923f7a734e28
+	fromColumn: Events.Disruption
+	toColumn: Disruption.Disruption
+
+relationship e3026adf-75a1-4e51-ad03-fd2e7657abb5
+	fromColumn: Zones.Disruption
+	toColumn: Disruption.Disruption
+
