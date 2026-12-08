@@ -122,6 +122,16 @@ The pattern holds: cost-optimal is never best and B is best or tied. But the siz
 
 Simulation only. Demand, costs and event probabilities are assumed; distances are great-circle times 1.25; one site size; no inbound network, SKU-level policy or demand correlation in the optimisation; held-out scenarios come from the same generator as design scenarios, so held-out tests over-fitting to a sample, not a different world. Do not read any number as an estimate of a real network or a real saving.
 
+## Power BI dashboard
+
+A three-page Power BI report over the same simulation (synthetic demand on real US city locations, assumed costs; no real network or savings). Pick a design and a disruption and the map shows which demand zones are served on time, late or not at all. These are screenshots; the Power BI project file is not in this repository.
+
+![Disruption map: Northeast regional outage, cost-optimal design](docs/powerbi/disruption-map.jpg)
+
+![Cost against resilience for each design](docs/powerbi/cost-vs-resilience.jpg)
+
+![On-time and served rates for every design under every named disruption](docs/powerbi/where-it-breaks.jpg)
+
 ## Run it
 
 ```bash
