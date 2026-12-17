@@ -15,6 +15,12 @@ COLS = ['id', 'name', 'ascii', 'alt', 'lat', 'lon', 'fc', 'fcode', 'cc', 'cc2', 
         'pop', 'elev', 'dem', 'tz', 'mod']
 
 
+def txt_to_csv(txt, out):
+    """GeoNames ships a tab-separated file. Save it once as an ordinary CSV with a header; values are not changed."""
+    df = pd.read_csv(txt, sep='\t', header=None, names=COLS, quoting=3, dtype=str, keep_default_na=False)
+    df.to_csv(out, index=False)
+
+
 def load_protocol(path=None):
     return json.loads(Path(path or ROOT / 'protocol.json').read_text())
 
@@ -75,11 +81,13 @@ class Instance:
 
 def build_instance(P=None, raw=None):
     P = P or load_protocol()
-    raw = Path(raw or ROOT / 'data' / 'raw' / 'cities15000.txt')
+    raw = Path(raw or ROOT / 'data' / 'raw' / 'cities15000.csv')
+    if not raw.exists() and raw.with_suffix('.txt').exists():
+        txt_to_csv(raw.with_suffix('.txt'), raw)
     if not raw.exists():
         raise FileNotFoundError('Run `python download_data.py` first (raw data is not in the repository).')
     dp, npar, cp = P['data'], P['network'], P['costs']
-    df = pd.read_csv(raw, sep='\t', header=None, names=COLS, quoting=3, keep_default_na=False,
+    df = pd.read_csv(raw, keep_default_na=False, dtype={'name': str, 'cc': str, 'a1': str},
                      usecols=['name', 'lat', 'lon', 'cc', 'a1', 'pop'])
     df = df[(df.cc == dp['country']) & (~df.a1.isin(dp['exclude_admin1'])) & (df['pop'] > 0)]
     zones = merge_cities(df, dp['merge_km']).head(dp['n_zones']).copy()
